@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Session Desk privacy notice · Agent Monitor</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav>
+<a class="brand" href="index.html"><img src="icon.svg" width="34" height="34" alt="">Agent Session Desk</a>
+<a href="guide.html">User guide</a>
+<a href="privacy.html">Privacy</a>
+<a href="license.html">License</a>
+</nav></header>
+<main><div class="document">
+<nav class="contents" aria-label="On this page"><b>On this page</b><a href="#what-happens-when-you-use-the-plugin">What happens when you use the plugin</a><a href="#where-data-can-remain">Where data can remain</a><a href="#sharing-conversations-across-profiles">Sharing conversations across profiles</a><a href="#your-controls">Your controls</a><a href="#support-and-privacy-requests">Support and privacy requests</a></nav>
+<article><h1 id="agent-session-desk-privacy-notice">Agent Session Desk privacy notice</h1>
+<p>Updated 28 December 2026 · Agent Monitor</p>
+<p><a href="privacy.ko.html">한국어</a> · <a href="license.html">License</a></p>
+<p>Agent Session Desk runs inside PyCharm and connects to a local Codex app-server. <strong>Codex and connected tools may send your requests, code, files, and images off your computer.</strong> The plugin has no publisher-operated relay, advertising, or analytics service. It does not automatically send your conversations or project files to Agent Monitor.</p>
+<h2 id="what-happens-when-you-use-the-plugin">What happens when you use the plugin</h2>
+<ul>
+<li><strong>Subscription checks.</strong> PyCharm and JetBrains handle plugin activation and entitlement checks. The plugin verifies the signed confirmation and expiration date supplied by PyCharm for this product in memory. It does not write activation codes or account details to a separate file or send them to the publisher for this check. Codex sign-in is separate.</li>
+<li><strong>Connecting and restoring work.</strong> The plugin can start or reconnect to Codex, read available models, account limits, configuration, tool availability, and thread history, and check in-progress tasks. Some of this happens when you open a project, before you send a new message. Codex handles sign-in. The plugin stores your executable preference and uses your existing Codex access.</li>
+<li><strong>Sending a request.</strong> Codex receives your message and relevant context, such as the working directory, selected model, permissions, quoted text, mentions, images, and file or folder paths. Regular file attachments are referenced by path. Depending on permissions, Codex can read their contents and other files, execute commands, change files, and contact services. The <code>/ide</code> command can add open file paths and selected editor text. Responses, commands, results, approvals, and errors may appear in history.</li>
+<li><strong>Automatic titles.</strong> For a new unnamed session, the plugin may automatically start a separate, temporary, read-only Codex request with the working directory and up to 2,000 characters of your first message to generate a title. A title or preview can reveal details of your work.</li>
+<li><strong>Queued, scheduled, and delegated work.</strong> Saved requests can run later, including when you are away. By default, Auto-resume can send one continuation per task after a usage limit resets. Admin sessions can pass instructions and responses between sessions, including across folders. With the default profile, a compatible Codex background server may continue running a task after you close PyCharm.</li>
+<li><strong>Git.</strong> The plugin runs Git locally to inspect and commit selected changes. Repository hooks may also run. Choosing <strong>Generate message</strong> sends information about the checked changes, including paths, status, and diff content, to a separate temporary, read-only Codex request. Review the selection for secrets first.</li>
+<li><strong>Services and tools.</strong> Codex, model providers, MCP servers, hooks, and connected apps can process tool arguments, results, files, and authentication data according to your configuration. Enabling a server or signing in may initiate a connection. Global MCP changes can affect other projects using the same profile. A read-only file permission does not prevent model requests from leaving the device.</li>
+<li><strong>Diagnostics and exports.</strong> In <code>/feedback</code>, choosing to send feedback asks Codex to upload your report to OpenAI with the thread ID if available. Including logs is optional and off by default. You can instead save diagnostics to a local file. Exports, clipboard copies, and diagnostic archives can contain private information. Review them before sharing.</li>
+</ul>
+<h2 id="where-data-can-remain">Where data can remain</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Examples and retention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyCharm application and project settings</td>
+<td>The plugin uses <code>codexAgentMonitor.*</code> properties to restore folders, layout, language, executable path, models, permissions, MCP overrides, presets, titles, previews, thread IDs, and task state. Pending work may include message text, quotes, mentions, attachment paths, timing, and recurrence. These settings can persist across restarts and are not a secure store for secrets.</td>
+</tr>
+<tr>
+<td>PyCharm configuration directory</td>
+<td><code>codex-agent-monitor/standalone/</code> holds work and output from <strong>No folder</strong> sessions. <code>codex-agent-monitor/image-previews/</code> may retain reduced PNG previews of pasted images after sending. There is no fixed expiry for these files.</td>
+</tr>
+<tr>
+<td>PyCharm system directory</td>
+<td><code>codex-agent-monitor/clipboard/</code> can contain temporary PNG copies of pasted images. On normal session disposal the plugin tries to remove temporary originals and unsent previews. Files needed to restore pending work or left after a crash may remain.</td>
+</tr>
+<tr>
+<td>Your project and other destinations</td>
+<td>Files, Git history, local copies made by <strong>Upload</strong> and <strong>Download</strong>, exports, clipboard history, backups, and IDE logs can outlive a session.</td>
+</tr>
+<tr>
+<td>Codex and connected services</td>
+<td>Codex manages its own configuration, credentials, thread records, logs, and generated images. The plugin can read local session records to show usage. Codex normally uses <code>~/.codex</code> or the configured <code>CODEX_HOME</code>. Remote retention and processing depend on the provider, account, and organization.</td>
+</tr>
+<tr>
+<td>Account profiles</td>
+<td>PyCharm settings store profile names and IDs, the choice for each project, and, for additional profiles, a hash of the email address and workspace name to check subsequent sign-ins. The plugin displays the email address, plan, and workspace name when Codex provides them. Codex stores credentials, settings, and history for additional profiles in files under <code>~/.agent-session-desk/profiles/&lt;ID&gt;/</code>. <strong>Remove from list</strong> leaves the files and sign-in intact. Run <code>/logout</code> in the profile first if you want to sign out.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sharing-conversations-across-profiles">Sharing conversations across profiles</h2>
+<p>If you accept <strong>Share Codex conversations</strong>, the plugin can search local history across registered Codex profiles and resume the same thread with a different profile. The project remembers your choice and conversation file paths. <strong>Sending a message can send earlier conversation content and code to the currently selected account’s workspace.</strong> Replies are written to the original conversation record. Check your account and your organization’s rules before continuing.</p>
+<p>For conversations stored in pages, the plugin asks separately before creating hard links to the necessary local records across profiles. Approval is remembered for the project. Multiple paths can then point to one file. Archiving or deleting it from one profile can leave it accessible through another path.
+| Account profiles | PyCharm settings retain profile names, IDs, project selections and a hash of available email and workspace labels to detect changes on sign-in. The plugin displays email, plan and workspace name when supplied by Codex. For additional profiles, Codex stores credentials, configuration and history in files under <code>~/.agent-session-desk/profiles/&lt;ID&gt;/</code>. Removing a profile from the list leaves local files and credentials in place. To sign out, run <code>/logout</code> in that profile before removing it. |</p>
+<p>With <strong>Share Codex conversations</strong> enabled, this project can list local history across registered Codex profiles and resume conversations under a different profile. Project settings retain the sharing choice and transcript paths. Sending a message can send earlier conversation content and code to the selected workspace. Replies remain in the original profile’s conversation record.</p>
+<p>With separate consent for the project, the plugin creates hard links when a paginated chat needs a local file in another profile. Profiles read and write the same file. Archiving or deleting a chat in one profile can leave it accessible through other paths.</p>
+<h2 id="your-controls">Your controls</h2>
+<ol>
+<li>Check the working folder and permissions before sending a request. Use only tools and services approved for your data. Omit secrets, remove unwanted attachments and quotes, and review pending approvals.</li>
+<li>For each profile, remove queued messages, cancel one-time sends, and delete recurring schedules. Set <strong>Auto-resume</strong> to <strong>0</strong> and check any per-session overrides to prevent future attempts. Stop running work separately. Closing the board or uninstalling the plugin may leave background tasks running.</li>
+<li>Closing a card or archiving a thread keeps history. Where supported, <code>/delete</code> asks Codex to delete the conversation and may affect child threads. It does not undo file changes or guarantee erasure of exports, backups, or records held elsewhere.</li>
+<li>Remove saved folders and presets you no longer need. Before cleaning up local data, back up your work, finish or cancel pending tasks, and close PyCharm. Inspect the plugin-specific directories above. <strong>Standalone folders can contain your only copy of a file.</strong> Uninstalling the plugin does not guarantee removal of IDE settings, cached files, or Codex data.</li>
+<li>Use the relevant service’s controls or your organization’s administrator for provider-held data. See the <a href="https://openai.com/policies/privacy-policy/">OpenAI privacy policy</a> and <a href="https://www.jetbrains.com/legal/docs/privacy/privacy/">JetBrains privacy notice</a> where applicable. Other providers and business accounts may have separate terms.</li>
+</ol>
+<h2 id="support-and-privacy-requests">Support and privacy requests</h2>
+<p>For a question or a request to access, correct, or delete information you sent to Agent Monitor, use the publisher contact on the Marketplace vendor profile linked from the plugin listing. For a direct build, use the contact channel supplied by the publisher. The publisher cannot access files stored only on your computer.</p>
+<p>If you contact the publisher, you choose what contact details, messages, and attachments to provide. These can be used to answer your request and investigate the issue. Share only the minimum needed and remove credentials, personal data, and private code from examples. Public reviews and issue reports may be visible to others. Reports sent through Codex feedback go to OpenAI.</p></article></div></main>
+<footer>Agent Monitor · Agent Session Desk 1.8.0</footer>
+</body></html>

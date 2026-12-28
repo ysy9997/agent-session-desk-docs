@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Session Desk · Agent Monitor</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav>
+<a class="brand" href="index.html"><img src="icon.svg" width="34" height="34" alt="">Agent Session Desk</a>
+<a href="guide.html">User guide</a>
+<a href="privacy.html">Privacy</a>
+<a href="license.html">License</a>
+</nav></header>
+<main>
+<section class="hero">
+<div><span class="eyebrow">PyCharm plugin &nbsp; / &nbsp; v1.8.0</span>
+<h1>Agent Session Desk</h1><p>Manage Codex sessions in PyCharm. Run tests in one folder, review a change in another, and see which sessions need your input without switching terminal windows.</p>
+<div class="actions"><a class="primary" href="guide.html">Read the guide</a>
+<a href="guide.ko.html" lang="ko">한국어 사용설명서</a></div></div>
+<a href="images/session-board.png"><img src="images/session-board.png"
+alt="Session board with an approval, a queued follow-up and a completed reply"></a>
+</section>
+<section class="overview">
+<article><h2>Working with Codex</h2>
+<ul>
+<li><b>Find work that needs you.</b> Filter by <b>My turn</b> to review commands, answer questions, or investigate a failed request. Arrange sessions in tabs or a grid with up to four columns.</li>
+<li><b>Plan the next step.</b> Queue a follow-up, schedule a message, or start a new session on a recurring schedule. Use an Admin session to delegate tasks and collect replies.</li>
+<li><b>Review changes before committing.</b> Open file diffs, select the changes to commit, and optionally ask Codex to draft a commit message.</li>
+<li><b>Choose tools for each task.</b> Set the model, reasoning effort, and permissions. Enable or disable MCP servers for one session or change the defaults for a profile.</li>
+<li><b>Choose an account by project.</b> Switch between Codex profiles, check remaining usage, and decide whether to share conversation history.</li>
+</ul>
+<h2><b>Getting started</b></h2>
+<p>Activate your paid monthly or annual subscription in PyCharm, or start a trial if offered. See JetBrains Marketplace for prices and renewal terms. Codex access is separate.</p>
+<p>Use PyCharm 2026.3 with the bundled Git plugin enabled. <a href="https://developers.openai.com/codex/cli/">Set up Codex</a> locally with app-server support, sign in, then choose <b>Tools &gt; Open Agent Session Desk</b>. Select a folder and click <b>New session</b>. The interface supports English and Korean. Git actions also require Git on PATH.</p>
+<h2><b>Data and usage</b></h2>
+<p>The plugin connects to Codex on your computer. Codex and connected tools may send prompts, code, images, and other context to external services. Automatic titles use part of your first request. Continuing a shared conversation can send its history to the selected account's workspace. Your provider's terms, usage limits, and charges may apply. Keep PyCharm open for scheduled work.</p>
+<p>Agent Session Desk is an independent plugin by Agent Monitor.</p>
+<h2 lang="ko"><b>한국어 안내</b></h2>
+<p lang="ko">PyCharm에서 월간 또는 연간 유료 구독을 활성화하세요. 체험판이 제공되면 먼저 체험할 수 있습니다. 가격과 갱신 조건은 JetBrains Marketplace에서 확인하세요. Codex 이용료는 별도입니다.</p>
+<p lang="ko">PyCharm에서 여러 Codex 세션을 한눈에 보고 <b>내 차례</b>에서 승인 요청이나 질문을 확인하세요. 후속 메시지를 예약하고 파일 변경을 비교하거나 세션마다 MCP 도구를 다르게 설정할 수 있습니다.</p>
+<p lang="ko">PyCharm 2026.3에서 기본 제공 Git 플러그인을 켜고 app-server를 지원하는 Codex를 설치하세요. <b>Tools &gt; Open Agent Session Desk</b>에서 폴더를 선택하고 <b>새 세션</b>을 누르세요. Codex와 연결한 도구가 코드나 대화를 외부 서비스로 보낼 수 있으며 별도 요금이 발생할 수 있습니다. 공유한 대화를 이어갈 때는 이전 내용이 전달될 계정과 워크스페이스를 확인하세요.</p></article>
+<aside>
+<figure><a href="images/manage-mcp.png"><img src="images/manage-mcp.png"
+alt="Manage MCP dialog for a single session in the dark theme"></a>
+<figcaption>Choose which MCP servers a session can use.</figcaption></figure>
+<h2>What’s new in 1.8.0</h2><ul>
+    <li>Added JetBrains Marketplace subscription checks. New requests and scheduled runs pause when the license expires.</li>
+    <li>Added per-project Codex account selection, optional conversation sharing across profiles, and sign-in recovery.</li>
+    <li>Added English and Korean setup instructions to the plugin overview.</li>
+    <li>Included the license and privacy notice in both languages in the plugin archive.</li>
+</ul>
+<p><a href="privacy.html">Privacy notice</a> · <a href="license.html">License</a></p>
+<p lang="ko"><a href="privacy.ko.html">개인정보 처리 안내</a> · <a href="license.ko.html">라이선스</a></p>
+</aside></section></main>
+<footer>Agent Monitor · Agent Session Desk 1.8.0</footer>
+</body></html>

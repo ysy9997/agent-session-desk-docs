@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Session Desk for PyCharm · Agent Monitor</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav>
+<a class="brand" href="index.html"><img src="icon.svg" width="34" height="34" alt="">Agent Session Desk</a>
+<a href="guide.html">User guide</a>
+<a href="privacy.html">Privacy</a>
+<a href="license.html">License</a>
+</nav></header>
+<main><div class="document">
+<nav class="contents" aria-label="On this page"><b>On this page</b><a href="#before-you-start">Before you start</a><a href="#get-started">Get started</a><a href="#account-profiles">Account profiles</a><a href="#language">Language</a><a href="#arrange-your-session-board">Arrange your session board</a><a href="#send-and-review-requests">Send and review requests</a><a href="#return-to-a-conversation">Return to a conversation</a><a href="#work-with-files-and-git">Work with files and Git</a><a href="#schedules-and-usage">Schedules and usage</a><a href="#manage-mcp-servers">Manage MCP servers</a><a href="#slash-commands">Slash commands</a><a href="#troubleshooting">Troubleshooting</a><a href="#build">Build</a></nav>
+<article><h1 id="agent-session-desk-for-pycharm">Agent Session Desk for PyCharm</h1>
+<p><a href="guide.ko.html">한국어</a> · English user guide · <a href="license.html">License</a> · <a href="privacy.html">Privacy notice</a></p>
+<p>Run Codex sessions side by side in a PyCharm editor tab. You can ask one session to run tests while another reviews a change, then use <strong>My turn</strong> to find questions and approvals.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p><strong>A paid subscription is required.</strong> After installation, activate a monthly or annual Agent Session Desk subscription in PyCharm’s license manager, or start a trial if offered. See JetBrains Marketplace for prices and renewal terms. Codex sign-in and billing are separate.</p>
+<p>When access expires, new requests and scheduled runs pause. Queued messages and overdue schedules may run once access returns. Expiration alone does not delete conversations or account profiles.</p>
+<p>Use <strong>PyCharm 2026.3</strong> and a local <a href="https://developers.openai.com/codex/cli/">Codex installation</a> that supports <code>codex app-server</code>. You can reuse your existing Codex configuration and sign-in. Keep the bundled <strong>Git</strong> plugin enabled in <strong>Settings → Plugins → Installed</strong>. PyCharm 2026.3.2 can skip loading the entire board when Git is disabled. Git actions also need the Git executable on <code>PATH</code>.</p>
+<p><strong>Check what you can share.</strong> Codex and connected tools may send code, messages, screenshots, and other context to external services. Codex access, charges, and usage limits depend on your account. The plugin may ask Codex to name a new session using part of your first message. Read the <a href="privacy.html">privacy notice</a> before opening confidential work.</p>
+<h2 id="get-started">Get started</h2>
+<ol>
+<li>To install a downloaded ZIP, open <strong>Settings → Plugins → ⚙ → Install Plugin from Disk…</strong>. Select <code>agent-session-desk-&lt;version&gt;.zip</code> without unpacking it. Restart PyCharm if prompted and open a project.</li>
+<li>Open <strong>Tools → Agent Session Desk</strong>. If needed, choose <strong>Set Codex executable</strong> to specify the CLI path, then <strong>Sign in to Codex</strong>.</li>
+<li>Choose <strong>Tools → Open Agent Session Desk</strong>, or click the blue grid in the Agent Session Desk sidebar.</li>
+<li>Click <strong>+</strong> next to <strong>Project folder</strong> to add a directory. Select it and click <strong>New session</strong>. With <strong>No folder</strong>, each standalone session gets a directory under <code>codex-agent-monitor/standalone</code> in the PyCharm configuration directory.</li>
+<li>For a first test, select a sample folder, enter <code>/permissions read-only</code>, then ask “What are the main files in this folder?” Press <strong>Enter</strong> to send. Use <strong>Shift+Enter</strong> for a new line. The session moves from <strong>Running</strong> to <strong>Done</strong> when a reply completes.</li>
+</ol>
+<p><img alt="Three example sessions showing a command approval, a queued follow-up, and a completed reply" src="images/session-board.png"/></p>
+<h2 id="account-profiles">Account profiles</h2>
+<ol>
+<li>Click the person icon on the board or open <strong>Tools → Agent Session Desk → Account profiles</strong>. <strong>Default</strong> uses your existing Codex environment.</li>
+<li>Choose <strong>Add profile</strong>, enter a name and sign in through your browser. For Personal and Business under one email, create separate profiles and choose the workspace when the sign-in service offers a choice.</li>
+<li>Check the account and workspace, then click <strong>Switch profile</strong>. Switch back without another browser sign-in while credentials remain valid. Cancelling or failing sign-in leaves the board unchanged. The new profile remains available for retry.</li>
+</ol>
+<p>Confirm <strong>Share Codex conversations</strong> once per project to keep your open cards and selected conversation across profiles. <strong>History</strong> searches local records across registered Codex profiles. Brackets identify the profile where the record was found. You can also use <code>/resume threadId</code>. Sending a message can include earlier conversation content and code in a request to the selected workspace. Replies continue in the original file. Keep it in place and avoid editing the same chat in multiple windows at once.</p>
+<p>Each project remembers its selection. Credentials, limits, presets, model choices, permissions and MCP settings remain profile-specific. Remaining limits reflect the last check on this board. Cards saved by earlier versions merge into the board when you first switch to their profile.</p>
+<p>If authentication fails after switching, the plugin asks the active Codex connection to refresh once. If <strong>Sign in again</strong> appears at the bottom of the sidebar, sign in to the original account and workspace. You can also select the current profile in <strong>Account profiles</strong> and sign in again even when an email is displayed. Check the account before resending a failed message manually.</p>
+<p>Resolve running tasks, approvals, queued and scheduled messages, drafts and temporary sessions before switching. If a usage reset retry is pending, confirm cancellation and continue manually after switching. Recurring tasks skip occurrences when no open project uses their profile.</p>
+<p>When a paginated conversation needs a local file in another profile, the plugin asks once per project before creating hard links. Both profiles must be on the same volume with hard link support. They share one file, so deleting or archiving it under one profile can leave history accessible under another. If you decline, open the chat under its original profile.</p>
+<p>Additional profiles use a dedicated Codex process that ends when the project closes. Project files and operating system permissions remain shared. Codex stores credentials, settings and history in files under <code>~/.agent-session-desk/profiles/&lt;ID&gt;/</code>. <strong>Remove from list</strong> keeps these files. To sign out, run <code>/logout</code> in that profile before switching away and removing it.</p>
+<h2 id="language">Language</h2>
+<p>Click the gear next to <strong>Project folder</strong> in the sidebar and choose <strong>Language → English</strong>, <strong>한국어</strong>, or <strong>Use PyCharm language</strong>. On a Korean screen, look for <strong>프로젝트 폴더 → ⚙ → 언어</strong>. The default follows PyCharm and uses English when the IDE language is unsupported.</p>
+<p>The setting is shared across projects. <strong>Restart PyCharm to apply it.</strong> The plugin leaves existing messages, session names, and user-written schedules intact. You can write to Codex in any supported language. Slash command names and option values stay the same.</p>
+<h2 id="arrange-your-session-board">Arrange your session board</h2>
+<p>Click a session in <strong>Current work</strong>, or select it and press <strong>Enter</strong>, to focus its conversation. The blue grid button returns to the selected running session or the first running one. If none are running, it opens the board. In a narrow sidebar, the <strong>+</strong> starts a session and the crown opens <strong>Admin</strong>.</p>
+<ul>
+<li><strong>All</strong>, <strong>My turn</strong>, <strong>Running</strong>, <strong>Done</strong>, and <strong>Idle</strong> filter the cards. <strong>My turn</strong> brings together approvals, questions, and failed requests. <strong>Idle</strong> includes new and stopped sessions. Changing filters keeps your drafts and tasks.</li>
+<li>Open <strong>2 columns</strong> at the top right and select <strong>Tabs</strong> or a grid of one to four columns. PyCharm remembers the layout per project. Click the diagonal arrows on a card to expand it, then <strong>Restore</strong> to return to the earlier layout and filter.</li>
+<li>Drag a card by its handle or title to reorder it. Hold near the edge to scroll. In a filtered view, only the visible cards change order. Drag the boundaries between columns or rows to resize them. Drag the outside edges to change the overall size. A single row fits the window.</li>
+<li>Hover over a tab to see the full working path. The card header opens Git, files, history, and the working directory as a PyCharm project. Find hidden actions under <strong>⋯</strong> on narrower cards. Choose <strong>Session color</strong> to distinguish related tasks.</li>
+<li>The sidebar toggle is at the top left of the board. The theme button opens PyCharm’s IDE-wide theme picker. The gear beside <strong>Project folder</strong> controls the plugin’s <strong>Holiday decorations</strong>. <strong>Automatic</strong> follows the computer’s local date. Choose a holiday to keep it visible, or <strong>Off</strong> to hide decorations and animation across projects.</li>
+</ul>
+<h2 id="send-and-review-requests">Send and review requests</h2>
+<p>The gear beside <strong>Project folder</strong> sets new-session defaults for projects using this account profile. For the next request, use the controls below the message box. On narrow cards, look under <strong>⋯</strong>. Select the model, reasoning effort, and execution permissions. <strong>Fast</strong> changes the service tier where supported. The model and effort appear on the <strong>You</strong> card when available. Hover over a timestamp for details.</p>
+<h3 id="permissions-and-approvals">Permissions and approvals</h3>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What to expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto-review</strong></td>
+<td>The default. Codex reviews additional access requests and can refer risky actions to you.</td>
+</tr>
+<tr>
+<td><strong>Ask for approval</strong></td>
+<td>Review requests for additional access, such as editing files outside the workspace or accessing the internet.</td>
+</tr>
+<tr>
+<td><strong>Full access</strong></td>
+<td>Removes Codex file and network restrictions. Check the folder and task carefully before confirming.</td>
+</tr>
+<tr>
+<td><code>/permissions read-only</code></td>
+<td>Restrict file edits and network access by tools. Model requests may still use an external service.</td>
+</tr>
+<tr>
+<td><code>/permissions profile</code></td>
+<td>Choose a configured permissions profile.</td>
+</tr>
+</tbody>
+</table>
+<p>On an approval card, inspect the reason, command, and working folder when shown. <strong>Copy</strong> copies the full command. Choose <strong>Allow</strong> for one operation, <strong>Allow for session</strong> when appropriate, or <strong>Deny</strong>. On Windows a short <a href="license.html">notification sound</a> plays for a new approval. If Codex asks a question, select an option or type a reply and send it from the question card.</p>
+<p>Use the red square to <strong>Stop current request</strong>. The command <code>/stop</code> stops this session’s background terminals. Use <code>/ps</code> to check them.</p>
+<h3 id="attach-files-mention-paths-and-quote-text">Attach files, mention paths, and quote text</h3>
+<ul>
+<li>Type <strong>@</strong> and part of a name to search the working folder. Use the arrow keys to select an entry. <strong>Enter</strong> or <strong>→</strong> opens a folder, <strong>Tab</strong> mentions the folder itself, and <strong>Enter</strong> or <strong>Tab</strong> mentions a file. Choose the parent entry to go up.</li>
+<li>Use the paperclip, drag a file onto the message box, or press <strong>Ctrl+V</strong> to paste a screenshot. Each image must be at most 20 MB. Codex receives images directly. Other files and folders appear as paths that Codex may read with the appropriate permissions. The <code>/ide</code> command can include open file paths and selected editor text.</li>
+<li>Select part of a conversation and click <strong>Quote in chat</strong>. Quotes and attachments appear above the message box. Remove an item with <strong>×</strong> before sending. The plugin can retain a small preview of a pasted image when you reopen a chat.</li>
+<li>Follow file links in replies to open project files in PyCharm. PNG images open fitted to the preview and GIFs start at 100%. Use <strong>Ctrl+mouse wheel</strong> to zoom and drag to pan. Animated GIFs play in the preview. Use <strong>Copy</strong> on a completed code block to copy just its code.</li>
+</ul>
+<h3 id="queue-a-follow-up">Queue a follow-up</h3>
+<p>Press <strong>Enter</strong> while Codex is working to queue your next message. Check the message, attachments, and saved settings in the queue. Choose <strong>Edit</strong> or <strong>Delete</strong>. While editing, <strong>Enter</strong> saves, <strong>Shift+Enter</strong> adds a line, and <strong>Esc</strong> cancels.</p>
+<p><strong>Send now</strong> adds a message to the active request using that request’s settings when possible. When the session is idle, it starts a new request with the settings saved on the queued message, including Fast mode.</p>
+<p>Reopening the project restores ordinary queued messages in order. Review them, then choose <strong>Continue</strong> to resume the queue or <strong>Send now</strong> for a single item. If you see <strong>Check delivery</strong>, check the conversation first to avoid sending a duplicate. Temporary sessions and instructions delegated by an admin during a task are excluded from queue restoration.</p>
+<h3 id="coordinate-sessions-and-inspect-progress">Coordinate sessions and inspect progress</h3>
+<p>Click <strong>Admin</strong> to open a coordinating session in the selected folder. Try “Open one session to review the changes, then ask a second session to turn that review into a test plan.” You can also specify a model and effort for each request. An admin can relay messages and results across folders. Review delegated approvals in the admin card, or in the work session if that admin card is closed.</p>
+<p>Open <strong>Work graph</strong> to inspect a request, its commands, subagents, and background tasks. Choose a request and a task to see the source when available. Open <strong>⋯ → Execution history</strong> for earlier activity. <strong>Tools → Agent Session Desk → Completion report</strong> opens a Markdown report with responses from the current cards.</p>
+<h2 id="return-to-a-conversation">Return to a conversation</h2>
+<ul>
+<li><strong>History</strong> in the sidebar or <strong>Tools → Agent Session Desk → Session history</strong> opens earlier conversations, including admin sessions. The history icon on a card searches its folder. The arrows beside the transcript jump between your messages. Press the down arrow after the last one to return to the bottom.</li>
+<li>Choose <strong>⋯ → Open new session</strong> for an empty conversation in the same location. On a <strong>You</strong> message, the fork action copies the conversation through that request into another session. <strong>Fork before message</strong> starts the branch just before the selected request.</li>
+<li>Rewinding from a message removes that request and later conversation history and returns the text to the input box. <strong>File changes remain on disk.</strong> Use Git or backups to undo edits separately.</li>
+<li>Click <strong>×</strong> to close a card. Resolve active requests and review scheduled sends first. Closing the board tab keeps work running while the project is open. With a compatible Codex background server, started regular tasks in the <strong>Default</strong> profile can continue after closing PyCharm. Tasks needing input still wait. Additional profiles use a process that ends when the project closes.</li>
+</ul>
+<h2 id="work-with-files-and-git">Work with files and Git</h2>
+<h3 id="session-files">Session files</h3>
+<p>Open the folder icon on a card. Double-click a folder or file to open it, or press <strong>Alt+↑</strong> for the parent folder. <strong>Upload</strong>, drag-and-drop, and <strong>Ctrl+C</strong> / <strong>Ctrl+V</strong> copy files into the current directory. Right-click an item to <strong>Download</strong> a local copy or copy an absolute or relative path. Relative paths start at the session’s working directory. Multiple paths are copied one per line. Downloads get a number if a name is already taken.</p>
+<p><strong>Delete</strong> asks before moving items to the trash. <strong>Shift+Delete</strong> asks before permanent deletion. Check the path carefully, especially in a shared working folder.</p>
+<h3 id="review-and-commit-selected-changes">Review and commit selected changes</h3>
+<ol>
+<li>Expand <strong>File changes</strong> in a reply, or click the Git icon to open <strong>Git changes</strong>. Double-click a row or press <strong>Enter</strong> to compare it in PyCharm’s diff viewer. Select <strong>Close diff</strong> to return to the list.</li>
+<li>Check each row you want to commit or press <strong>Space</strong>. The group controls toggle all rows, additions, or modifications. If you check both the staged and working-tree rows of one file, the working-tree content is used.</li>
+<li>Enter your own commit message, or choose a model under <strong>Commit message</strong> in the sidebar settings and click <strong>Generate message</strong>. That action sends selected changes to Codex for an English draft. Check for secrets before generating.</li>
+<li>Review the message and the checked files, then choose <strong>Commit</strong>. If Git reports conflicts or the files change, inspect the updated list first. Enable PyCharm’s Git plugin to see the Git graph.</li>
+</ol>
+<h2 id="schedules-and-usage">Schedules and usage</h2>
+<p><strong>Keep the computer awake and PyCharm open for scheduled work.</strong> Schedule times use your computer’s local time zone. The usage reset times in the sidebar are labeled <strong>KST</strong> (Korea Standard Time). On Windows the plugin requests that the computer stay awake during active tasks, including while waiting for approvals or answers. Waiting for a schedule alone does not prevent sleep. Display timeout and power settings are unchanged.</p>
+<h3 id="send-a-message-once">Send a message once</h3>
+<ol>
+<li>Write the message and open the arrow beside Send. Choose a delay, a custom time, or <strong>Just after usage resets</strong>. For a pasted screenshot, save it as a file and attach that file before scheduling.</li>
+<li><strong>Just after usage resets</strong> waits one minute past the exhausted limit’s reset. If both limits are exhausted, it uses the later reset. If both still have capacity, it uses the five-hour reset.</li>
+<li>Use the scheduled card to edit, reschedule, cancel, or <strong>Send now</strong>. <strong>Waiting to send</strong> means the session is busy. Keep the original project open. Its board tab can stay closed.</li>
+<li>On reopening the project, overdue one-time messages appear as <strong>Needs review</strong>. Inspect the text and attachments before sending or rescheduling.</li>
+</ol>
+<h3 id="repeat-a-project-task">Repeat a project task</h3>
+<p>Choose <strong>Schedules → New schedule</strong> in the sidebar. Select the folder, message, model, and reasoning effort. Choose <strong>Daily</strong>, <strong>Weekly</strong>, or <strong>Monthly</strong>, enter local time as <code>HH:mm</code>, and select a weekday or day of the month if needed. Shorter months use their last day. Existing hourly schedules can still be edited.</p>
+<p>Projects using the same account profile share the schedule list. Each run starts a new session in the chosen folder. Use <strong>Open last session</strong> to inspect its most recent run. Edit or delete an entry from the list. A run is skipped if no project using that profile is open at the scheduled time.</p>
+<h3 id="check-limits-and-resume-interrupted-tasks">Check limits and resume interrupted tasks</h3>
+<p>The sidebar shows the remaining percentage and reset times for the five-hour and weekly limits when Codex provides them. Use <code>/usage thread</code> to see input, output, and total tokens for the last request and the thread. Input includes cached tokens. If live totals are unavailable, the plugin checks saved history and then account estimates. The context ring below the message shows context use. Click it while idle to compact the conversation.</p>
+<p>Under the gear beside <strong>Project folder</strong>, set <strong>Auto-resume</strong> to <strong>0</strong> to turn it off or <strong>1–10</strong> for the maximum number of attempts per task. The default is <strong>1</strong>. After a usage-limit interruption, the plugin can continue the same conversation one minute after reset. It needs a known reset time and no pending message. A new task gets its own allowance.</p>
+<p>The default applies across projects. To override it, open the arrow beside Send and choose <strong>Auto-resume at usage limit → Apply to this session</strong>. <strong>Use global default</strong> restores the shared setting. Lowering the limit cancels automatic retries above it. Manually scheduled messages are kept.</p>
+<h2 id="manage-mcp-servers">Manage MCP servers</h2>
+<p>Open <strong>⋯ → Manage MCP</strong> on a card. Check the session selector beside the title. Before the conversation starts, the list reflects the Codex environment. Expand a server to see its first tools, show all tools as needed, and click a tool for its description. Press <strong>/</strong> to search names and descriptions. <strong>Esc</strong> clears the search, then closes the window. <strong>Refresh</strong> preserves the search and expanded entries.</p>
+<ul>
+<li><strong>Session settings</strong> affect only the selected session. A new session uses them on its first request. Changes made during a task apply after it finishes and the session reconnects. If setup fails, click <strong>Refresh</strong>.</li>
+<li><strong>Restore</strong> removes an individual override. <strong>Restore defaults</strong> clears all overrides for this session so it follows future defaults.</li>
+<li><strong>Global settings</strong> change Codex defaults for projects using this profile after confirmation. Existing session overrides are preserved. Locked entries are read-only. Temporary conversations that cannot reconnect also limit changes.</li>
+<li>Expand a server requiring sign-in to start browser authentication. <strong>Unknown</strong> means the server has not reported its status.</li>
+</ul>
+<p><img alt="Example of session-specific MCP settings with an expanded tool list, a disabled server, and a locked project entry" src="images/manage-mcp.png"/></p>
+<p>To estimate how a different MCP configuration affects token use, open two new sessions with the same model and project. Send the same first message without invoking a tool and compare the last request’s input under <code>/usage thread</code>. The count covers the entire request.</p>
+<h2 id="slash-commands">Slash commands</h2>
+<p>Type <strong>/</strong> in the message box for suggestions, or enter a complete command such as <code>/rename Release review</code>. During a task, press <strong>Tab</strong> at the end of a command to queue it. <strong>Enter</strong> runs supported controls such as <code>/status</code> immediately. Availability varies with Codex, the account, and configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start, reopen, or close</td>
+<td><code>/new</code>, <code>/clear</code>, <code>/resume</code>, <code>/rename</code>, <code>/archive</code>, <code>/delete</code>, <code>/exit</code>, <code>/quit</code>, <code>/app</code></td>
+</tr>
+<tr>
+<td>Work with a conversation</td>
+<td><code>/fork</code>, <code>/side</code>, <code>/btw</code>, <code>/rewind</code>, <code>/compact</code>, <code>/context</code>, <code>/recap</code>, <code>/copy</code>, <code>/export</code></td>
+</tr>
+<tr>
+<td>Set options and track progress</td>
+<td><code>/model</code>, <code>/fast</code>, <code>/permissions</code>, <code>/plan</code>, <code>/goal</code>, <code>/status</code>, <code>/usage</code>, <code>/presets</code></td>
+</tr>
+<tr>
+<td>Check work and files</td>
+<td><code>/agents</code>, <code>/subagents</code>, <code>/ps</code>, <code>/stop</code>, <code>/diff</code>, <code>/review</code>, <code>/cd</code>, <code>/pwd</code>, <code>/cwd</code>, <code>/worktree</code>, <code>/mention</code>, <code>/ide</code>, <code>/init</code></td>
+</tr>
+<tr>
+<td>Configure Codex and tools</td>
+<td><code>/skills</code>, <code>/apps</code>, <code>/plugins</code>, <code>/mcp</code>, <code>/hooks</code>, <code>/config</code>, <code>/debug-config</code>, <code>/experimental</code>, <code>/memories</code>, <code>/import</code>, <code>/warnings</code>, <code>/feedback</code>, <code>/logout</code>, <code>/daemon</code>, <code>/setup-default-sandbox</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="examples">Examples</h3>
+<ul>
+<li><code>/model &lt;model&gt; --reasoning=high --speed=fast</code> sets the next request’s options. Replace <code>&lt;model&gt;</code> with an available model. Use <code>/plan</code> to enter planning mode and <code>/plan off</code> to leave it.</li>
+<li><code>/goal Add tests for the CSV export</code> sets a goal. Use <code>/goal show</code>, <code>/goal pause</code>, <code>/goal resume</code>, or <code>/goal clear</code> to manage it.</li>
+<li><code>/review base main</code> reviews against the main branch. <code>/review commit &lt;SHA&gt;</code> targets a commit. <code>/worktree --continue &lt;path&gt;</code> forks the conversation into a worktree.</li>
+<li><code>/side</code> and <code>/recap</code> use temporary sessions. <code>/export &lt;path&gt;</code> saves Markdown. <code>/export clipboard</code> copies it. Check the content before sharing.</li>
+<li><code>/archive</code> keeps the conversation in history. <code>/delete</code> requests permanent deletion of the conversation and its children. Check for shared profile records, exports, and backups separately.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The board is missing</td>
+<td>Check that both <strong>Agent Session Desk</strong> and <strong>Git</strong> are enabled. Restart if requested, open a project and use <strong>Tools → Open Agent Session Desk</strong>. The sidebar may be docked in a previously saved position.</td>
+</tr>
+<tr>
+<td>Codex cannot connect</td>
+<td>Confirm the executable supports <code>app-server</code>. Finish active tasks before changing <strong>Set Codex executable</strong>. An explicit path takes precedence. Leave it blank for automatic detection.</td>
+</tr>
+<tr>
+<td>A request failed or sign-in expired</td>
+<td>Read the error on the card under <strong>My turn</strong>. Check your account and workspace, sign in again if prompted, and inspect history before resending.</td>
+</tr>
+<tr>
+<td>Profile switching is blocked</td>
+<td>Resolve tasks, approvals, drafts, pending sends and temporary sessions. For a shared chat that cannot open, switch to the profile that created it.</td>
+</tr>
+<tr>
+<td>A scheduled message did not run</td>
+<td>Check the computer clock, sleep state, active profile and project, the session queue, and <strong>Needs review</strong>. Recurring tasks skip missed runs.</td>
+</tr>
+<tr>
+<td>Git actions are missing or fail</td>
+<td>Use a Git working directory and confirm PyCharm can find Git on <code>PATH</code>. Review conflicts and refresh the list.</td>
+</tr>
+<tr>
+<td>You need diagnostics</td>
+<td><code>/feedback</code> offers <strong>Save diagnostic ZIP</strong> or <strong>Send to OpenAI</strong>. Including logs is optional. For plugin help, use the publisher contact provided with your release.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="build">Build</h2>
+<p>Run <code>./build.ps1</code> in Windows PowerShell. For a custom installation, use <code>./build.ps1 -PyCharmHome 'C:\path\to\PyCharm 2026.3'</code>. The ZIP is written to <code>dist</code>.</p></article></div></main>
+<footer>Agent Monitor · Agent Session Desk 1.8.0</footer>
+</body></html>
